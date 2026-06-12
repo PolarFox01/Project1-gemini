@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARTEM FOX | TACTICAL DOSSIER</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="intro-overlay">
+        <div class="intro-content">
+            <div class="warning-header">RESTRICTED ACCESS</div>
+            <p>SOL SQUADRON DATA LINK // ENCRYPTION: ACTIVE</p>
+            <button id="accept-btn">ACCEPT CONNECTION</button>
+        </div>
+    </div>
+
+    <div class="container main-content hidden">
+        <header>
+            <h1>ARTEM <span class="highlight">FOX</span></h1>
+            <div class="status">SOL 1 | <span class="blink">ACQUISITION MODE</span></div>
+        </header>
+
+        <main>
+            <section class="profile-summary">
+                <h3>PILOT DATA</h3>
+                <div class="data-box">
+                    <p><span class="label">LOCATION:</span> {{ user.location }}</p>
+                    <p><span class="label">QUALIFICATION:</span> {{ user.education }}</p>
+                    <div class="languages">
+                        <span class="label">COMMS:</span>
+                        {% for lang in user.languages %}
+                        <span class="lang-tag">{{ lang.lang }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </section>
+
+            <div class="grid">
+                <section class="skills">
+                    <h3>SYSTEM CAPABILITIES</h3>
+                    <ul>
+                        {% for skill in user.tech_skills %}
+                        <li>{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                </section>
+
+                <section class="soft-skills">
+                    <h3>OPERATIONAL EVALUATION</h3>
+                    <ul>
+                        {% for skill in user.soft_skills %}
+                        <li>{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                </section>
+            </div>
+
+            <section class="experience">
+                <h3>FIELD ENGAGEMENTS</h3>
+                {% for exp in user.field_experience %}
+                <div class="exp-item">
+                    <p class="exp-title">{{ exp.title }}</p>
+                    <p class="exp-desc">{{ exp.desc }}</p>
+                </div>
+                {% endfor %}
+            </section>
+
+            <section class="objectives">
+                <h3>MISSION PROFILE</h3>
+                <ul>
+                    {% for obj in user.objectives %}
+                    <li>{{ obj }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <section class="comms">
+                <h3>SECURE UPLINKS</h3>
+                <div class="uplink-grid">
+                    {% for link in user.links %}
+                    {% if link.name == 'Gmail' %}
+                    <div class="uplink-item gmail-btn" data-email="{{ link.email }}">
+                        <span class="uplink-id">[{{ link.id }}]</span>
+                        <span class="uplink-name">{{ link.name }}</span>
+                        <span class="uplink-status" id="gmail-text">CLICK TO REVEAL</span>
+                    </div>
+                    {% else %}
+                    <a href="{{ link.url }}" class="uplink-item" target="_blank">
+                        <span class="uplink-id">[{{ link.id }}]</span>
+                        <span class="uplink-name">{{ link.name }}</span>
+                        <span class="uplink-status">CONNECTING...</span>
+                    </a>
+                    {% endif %}
+                    {% endfor %}
+                </div>
+            </section>
+
+            <section class="schematics">
+                <h3>ASSET SCHEMATICS</h3>
+                <div class="su34-container" id="su34-container">
+                    <div class="hint-arrow">
+                        <span class="arrow-text">¡PRESIONAME!</span>
+                        <span class="arrow-icon">↓</span>
+                    </div>
+                    <img src="{{ url_for('static', filename='su34.png') }}" alt="SU-34" class="su34-img" id="su34-asset">
+                    <div class="yippie-text" id="yippie-text">YIPPIE!</div>
+                    <div class="schematic-label">SU-34 "PLATYPUS" // TACTICAL STRIKER</div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <span>ERUSEAN AIR AND SPACE ADMINISTRATION // SOL SQUADRON</span>
+            <span>SYSTEM: INITIALIZED // 2026.06.12</span>
+        </footer>
+        <div class="sol-quote">
+            "There are pilots like you in every generation. And I've felled every last one of them." — Mihaly
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
